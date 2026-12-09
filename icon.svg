@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72">
+  <!-- Accordion: the keys, the bellows, the bass buttons. The colours are the page's own
+       (oxblood body, pearl and ebony buttons, brass trim). -->
+  <rect width="72" height="72" rx="16" fill="#2c0b11"/>
+  <!-- bellows: six pleats -->
+  <g>
+    <rect x="23" y="17" width="26" height="38" fill="#14060a"/>
+    <g fill="#8a2630">
+      <rect x="24.5" y="17" width="2.6" height="38"/><rect x="28.9" y="17" width="2.6" height="38"/>
+      <rect x="33.3" y="17" width="2.6" height="38"/><rect x="37.7" y="17" width="2.6" height="38"/>
+      <rect x="42.1" y="17" width="2.6" height="38"/><rect x="46.4" y="17" width="2.6" height="38"/>
+    </g>
+    <rect x="23" y="17" width="26" height="2.4" fill="#c9a55d"/>
+    <rect x="23" y="52.6" width="26" height="2.4" fill="#c9a55d"/>
+  </g>
+  <!-- the right hand: piano keys -->
+  <rect x="10" y="13" width="14" height="46" rx="3.5" fill="#ebe1ce"/>
+  <g fill="#171113">
+    <rect x="16.5" y="18.5" width="7.5" height="3.6" rx="1"/><rect x="16.5" y="25.5" width="7.5" height="3.6" rx="1"/>
+    <rect x="16.5" y="36" width="7.5" height="3.6" rx="1"/><rect x="16.5" y="43" width="7.5" height="3.6" rx="1"/>
+    <rect x="16.5" y="50" width="7.5" height="3.6" rx="1"/>
+  </g>
+  <!-- the left hand: bass buttons, staggered like the real board -->
+  <rect x="48" y="13" width="14" height="46" rx="3.5" fill="#171113" stroke="#c9a55d" stroke-width="1"/>
+  <g fill="#ebe1ce">
+    <circle cx="52.4" cy="20" r="1.9"/><circle cx="52.4" cy="28" r="1.9"/><circle cx="52.4" cy="36" r="1.9"/>
+    <circle cx="52.4" cy="44" r="1.9"/><circle cx="52.4" cy="52" r="1.9"/>
+    <circle cx="57.6" cy="24" r="1.9"/><circle cx="57.6" cy="32" r="1.9"/><circle cx="57.6" cy="40" r="1.9"/>
+    <circle cx="57.6" cy="48" r="1.9"/>
+  </g>
+</svg>

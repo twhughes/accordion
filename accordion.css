@@ -1,0 +1,266 @@
+/* accordion.css — an accordion's bass panel, laid flat: oxblood celluloid, a black plate,
+   pearl and ebony buttons, a brass script badge. Sized for a 13" MacBook Air (1470×760) with
+   no page scroll; one laptop key (--u) shrinks with the window, in width and in height.
+   Note colours come from colors.js, set per button in JS. */
+
+:root {
+  --lacquer: #2c0b11;        /* the body */
+  --lacquer-deep: #14060a;
+  --plate: #171113;          /* the button plate */
+  --pearl: #ebe1ce;          /* light buttons, main ink */
+  --ivory: #b5aa97;          /* piano keys at rest */
+  --brass: #c9a55d;          /* badge, hairlines, the C marker */
+  --smoke: #a8978a;          /* quiet ink */
+  /* one laptop key: 13.4 of them and the row names fit the width, 5.23 and the rest fit the height */
+  --u: clamp(54px, min(calc((100vw - 280px) / 13.4), calc((100vh - 190px) / 5.23)), 88px);
+  --board: calc(var(--u) * 13.25 + 222px);
+  --kh-bg: rgba(20, 8, 11, 0.92);
+  --kh-border: #4a2a2c;
+  --kh-key-bg: #2a1518;
+  --kh-key-border: #5a3a3a;
+  --kh-muted: #b3a294;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(130% 95% at 50% -10%, #47141c 0%, var(--lacquer) 48%, var(--lacquer-deep) 100%);
+  color: var(--pearl);
+  font-family: Futura, "Avenir Next", "Gill Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button { font: inherit; color: inherit; }
+button:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+/* ── the top: badge, which side the laptop plays, reeds, the right hand ────── */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  height: 64px;
+  padding: 0 34px;
+}
+
+.badge {
+  margin: 0 6px 0 0;
+  font: 700 38px/1 "Snell Roundhand", "Apple Chancery", cursive;
+  color: var(--brass);
+  text-shadow: 0 1px 0 #000, 0 0 18px rgba(201, 165, 93, 0.25);
+  letter-spacing: 0.01em;
+}
+
+.sides { display: flex; gap: 22px; }
+.sides button {
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--smoke);
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sides button:hover { color: var(--pearl); }
+.sides button[aria-pressed="true"] { color: var(--pearl); border-bottom-color: var(--brass); }
+
+/* register switches: ivory tabs with the reed dots engraved, like the real ones */
+.registers { display: flex; gap: 6px; margin-left: auto; }
+.registers button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 8px;
+  border: 0;
+  border-radius: 5px 5px 9px 9px;
+  background: linear-gradient(#f3ead8, #cfc3ac);
+  color: #2a1a1b;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #6f6451, 0 5px 8px rgba(0, 0, 0, 0.5);
+}
+.registers button[aria-pressed="true"] {
+  transform: translateY(3px);
+  background: linear-gradient(#cdbf9f, #e6d9bd);
+  box-shadow: 0 0 0 #6f6451, inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+.registers svg { width: 22px; height: 22px; display: block; }
+
+.midi {
+  margin: 0;
+  min-width: 250px;
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--smoke);
+}
+.midi.on { color: var(--pearl); }
+.midi .warn { display: block; color: #f0c674; }
+.midi .ask {
+  padding: 0 0 1px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--brass);
+  color: var(--pearl);
+  cursor: pointer;
+}
+.midi .ask:hover { color: var(--brass); }
+
+/* ── the instrument ────────────────────────────────────────────────────────── */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.wake {
+  margin: 0;
+  height: 26px;
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--brass);
+}
+.wake[hidden] { display: block; visibility: hidden; }
+/* the first lesson's four keys: played, the one to press now, still to come */
+.wake kbd {
+  display: inline-block;
+  min-width: 22px;
+  margin: 0 2px;
+  border: 1px solid var(--brass);
+  border-radius: 5px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  vertical-align: 1px;
+}
+.wake kbd.done { opacity: 0.45; }
+.wake kbd.now { background: var(--brass); color: #17060a; }
+
+/* a phone or a narrow window: the board cannot fit, so say what to do instead */
+.narrow { display: none; }
+
+.board {
+  width: var(--board);
+  padding: calc(var(--u) * 0.2) 28px calc(var(--u) * 0.26) 0;
+  border: 1px solid rgba(201, 165, 93, 0.5);
+  border-radius: 22px;
+  background: linear-gradient(#1d1517, #110b0d);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 22px 44px rgba(0, 0, 0, 0.5);
+}
+
+.row { display: flex; align-items: center; height: calc(var(--u) * 0.94); }
+.row-name {
+  flex: none;
+  width: 194px;
+  padding-right: 24px;
+  text-align: right;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--smoke);
+}
+.row-keys { display: flex; margin-left: calc(var(--u) * var(--shift, 0)); }
+.slot { flex: none; width: var(--u); display: grid; place-items: center; }
+
+.btn {
+  --ring: transparent;       /* the note's colour, set in JS */
+  --tone: var(--pearl);
+  --tone-ink: #17060a;
+  position: relative;
+  width: calc(var(--u) * 0.78);
+  aspect-ratio: 1;
+  padding: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: calc(var(--u) * 0.03);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: none;
+  box-shadow: 0 0 0 3px var(--ring), 0 5px 0 3px #000, 0 9px 12px rgba(0, 0, 0, 0.6);
+  transition: transform 0.04s ease-out, box-shadow 0.04s ease-out;
+}
+.btn.light { background: radial-gradient(circle at 34% 26%, #fffaf0 0%, #e2d7c1 52%, #bfb199 100%); color: #1d1315; }
+.btn.dark { background: radial-gradient(circle at 34% 26%, #54474a 0%, #261c1f 52%, #0f0a0b 100%); color: var(--pearl); }
+.btn .name { font-size: calc(var(--u) * 0.25); font-weight: 600; line-height: 1; white-space: nowrap; }
+.btn .cap { font-size: calc(var(--u) * 0.15); line-height: 1; opacity: 0.55; }
+.btn.long .name { font-size: calc(var(--u) * 0.2); }
+
+/* the C marker: a brass stud, where a real board has its dimple */
+.btn.mark::after {
+  content: "";
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  width: 11%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3cf, var(--brass) 60%, #6e5524);
+}
+
+.btn.down {
+  transform: translateY(4px);
+  background: var(--tone);
+  color: var(--tone-ink);
+  box-shadow: 0 0 0 3px var(--ring), 0 1px 0 3px #000, 0 0 30px 4px var(--ring);
+}
+.btn.down .cap { opacity: 0.75; }
+
+/* the lesson's next button: a brass halo that breathes until it is pressed */
+.btn.next { outline: 2px solid var(--brass); outline-offset: 6px; animation: next 1.5s ease-in-out infinite; }
+@keyframes next { 50% { outline-color: rgba(201, 165, 93, 0.25); } }
+
+/* the bellows sit between the two hands */
+.bellows {
+  width: calc(var(--board) - 44px);
+  height: 22px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 0.55)),
+    repeating-linear-gradient(90deg, #0c0708 0 9px, #3a1217 9px 11px, #8a2630 11px 12px, #3a1217 12px 14px);
+}
+
+.keys {
+  width: var(--board);
+  padding: 10px 14px 12px;
+  border: 1px solid rgba(201, 165, 93, 0.5);
+  border-radius: 14px;
+  background: linear-gradient(#1d1517, #110b0d);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5);
+}
+.keys svg { display: block; width: 100%; height: auto; }
+
+@media (max-width: 979px) {
+  .top { justify-content: center; }
+  .top > :not(.badge), main > :not(.narrow), .keyhint { display: none; }
+  .narrow {
+    display: block;
+    max-width: 22em;
+    margin: 16vh 0 0;
+    font-size: 19px;
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .registers button { transition: none; }
+  .btn.next { animation: none; }
+}
+
+/* the public page's one line of credit, out of the way of the hint bar */
+.credit { position: fixed; left: 34px; bottom: 14px; margin: 0; font-size: 13px; color: var(--smoke); }
+.credit a { color: inherit; text-decoration-color: rgba(201, 165, 93, 0.6); text-underline-offset: 3px; }
+.credit a:hover { color: var(--pearl); }
+@media (max-width: 979px) { .credit { position: static; margin-top: 28px; text-align: center; } }

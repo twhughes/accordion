@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accordion</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="description" content="An accordion on your laptop keys: the Stradella bass buttons under your left hand, sounded by a browser model of the Roland S-1 synthesizer.">
+  <meta property="og:title" content="Accordion">
+  <meta property="og:description" content="An accordion on your laptop keys: the Stradella bass buttons under your left hand, sounded by a browser model of the Roland S-1 synthesizer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tylerwhughes.com/accordion/">
+  <meta property="og:image" content="https://tylerwhughes.com/accordion/images/accordion.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="keyhint.css">
+  <link rel="stylesheet" href="accordion.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="badge">Accordion</h1>
+    <div class="sides" role="group" aria-label="What the laptop keys play">
+      <button id="side-bass" type="button" aria-pressed="true">Bass buttons</button>
+      <button id="side-treble" type="button" aria-pressed="false">Treble buttons</button>
+    </div>
+    <div class="registers" id="registers" role="group" aria-label="Reed sound"></div>
+    <p class="midi" id="midi"></p>
+  </header>
+  <main>
+    <p class="narrow">Open this page on a laptop. The laptop keys are the accordion's buttons.</p>
+    <p class="wake" id="wake">Press any key to start the sound</p>
+    <section class="board" id="board" aria-label="Button board"></section>
+    <div class="bellows" aria-hidden="true"></div>
+    <section class="keys" id="keys" aria-label="Notes sounding now"></section>
+  </main>
+  <p class="credit">Sound from the <a href="https://tylerwhughes.com/s1-twin/">S-1 twin</a>. <a href="https://github.com/twhughes/accordion">Code on GitHub</a>.</p>
+  <script src="keyhint.js"></script>
+  <script type="module" src="accordion.js"></script>
+</body>
+</html>
